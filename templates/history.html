@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Previous Assessments</h1>
+
+    {% if records %}
+    <table border="1" width="100%" cellpadding="10" style="border-collapse:collapse;">
+        <tr style="background:#F7F9FC;">
+            <th>Date & Time</th>
+            <th>Rule-based %</th>
+            <th>Hybrid %</th>
+            <th>Sentiment</th>
+            <th>Confidence</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.timestamp }}</td>
+            <td>{{ r.overall_rule }}</td>
+            <td>{{ r.overall_hybrid }}</td>
+            <td>{{ r.text_sentiment }}</td>
+            <td>{{ r.text_confidence }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <canvas id="trendChart"></canvas>
+
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/" class="btn">Back to Home</a>
+</div>
+
+<script>
+{% if records %}
+const labels = {{ records | map(attribute='timestamp') | list | tojson }};
+const values = {{ records | map(attribute='overall_hybrid') | list | tojson }};
+
+new Chart(document.getElementById("trendChart"), {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Overall Difficulty (Hybrid)",
+            data: values,
+            fill: false
+        }]
+    },
+    options: {
+        scales: {
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+{% endif %}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Well-being Summary</h1>
+
+    <p class="note">
+        This report is for self-awareness only and does NOT diagnose any condition.
+    </p>
+
+    <table border="1" width="100%" cellpadding="10" style="border-collapse:collapse;">
+        <tr style="background:#F7F9FC;">
+            <th>Category</th>
+            <th>Difficulty (%)</th>
+            <th>Level</th>
+        </tr>
+
+        {% for row in results %}
+        <tr>
+            <td>{{ row.category }}</td>
+            <td>{{ row.percentage }}</td>
+            <td>{{ row.level }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <h3>Overall Difficulty (Questionnaire Only): {{ overall_rule }}%</h3>
+    <h3>Overall Difficulty (With NLP): {{ overall_hybrid }}%</h3>
+
+    <br>
+
+    <h3>NLP Text Analysis</h3>
+    <p><strong>Sentiment:</strong> {{ text_data.label }}</p>
+    <p><strong>Model Confidence:</strong> {{ text_data.confidence }}%</p>
+
+    <br>
+
+    <canvas id="barChart"></canvas>
+    <br><br>
+    <canvas id="radarChart"></canvas>
+
+    <br><br>
+    <a href="/" class="btn">Start Again</a>
+
+    <br><br>
+    <a href="/history" class="btn">View History</a>
+</div>
+
+<script>
+const labels = {{ results | map(attribute='category') | list | tojson }};
+const values = {{ results | map(attribute='percentage') | list | tojson }};
+
+// Bar Chart
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Difficulty %",
+            data: values,
+        }]
+    },
+    options: {
+        scales: {
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+
+// Radar Chart
+new Chart(document.getElementById("radarChart"), {
+    type: "radar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Difficulty Profile",
+            data: values,
+        }]
+    },
+    options: {
+        scales: {
+            r: { min: 0, max: 100 }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

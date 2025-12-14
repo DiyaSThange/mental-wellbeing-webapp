@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Questionnaire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Self-Assessment Questionnaire</h1>
+
+    <p class="subtitle">
+        Please answer based on how you have felt during the <strong>last 2 weeks</strong>.
+    </p>
+
+    <form method="POST">
+        {% for category, qs in questions.items() %}
+            <h2 style="color:#4A90E2;">{{ category }}</h2>
+
+            {% for q in qs %}
+                {% set q_index = loop.index0 %}
+                <div class="question-box">
+                    <p><strong>{{ q }}</strong></p>
+
+                    {% for label, value in options %}
+                        <label>
+                            <input
+                                type="radio"
+                                name="{{ category }}_{{ q_index }}"
+                                value="{{ value }}"
+                                required
+                            >
+                            {{ label }}
+                        </label>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+        {% endfor %}
+
+        <br>
+        <button type="submit" class="btn">Continue</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotional Check-in</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>How Have You Been Feeling?</h1>
+
+    <p class="subtitle">
+        In a few sentences, describe how you have been feeling emotionally
+        during the past two weeks.
+    </p>
+
+    <form method="POST">
+        <textarea
+            name="emotion_text"
+            rows="6"
+            placeholder="Example: I have been feeling stressed, low on energy, and overwhelmed..."
+            required
+            style="width:100%; padding:10px; font-size:16px;"
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit" class="btn">Analyze My Response</button>
+    </form>
+</div>
+
+</body>
+</html>

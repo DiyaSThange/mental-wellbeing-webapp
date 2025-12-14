@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Consent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Before You Continue</h1>
+
+    <p>
+        This tool is designed only for <strong>self-awareness</strong>.
+        It does <strong>not</strong> diagnose any mental health condition.
+    </p>
+
+    <ul style="text-align:left;">
+        <li>Your answers are self-reported.</li>
+        <li>Results are not medical advice.</li>
+        <li>You may stop at any time.</li>
+        <li>If you feel unsafe, seek professional help immediately.</li>
+    </ul>
+
+    <br>
+
+    <a href="/questionnaire" class="btn">I Agree & Continue</a>
+    <br><br>
+    <a href="/" style="color:#777;">Cancel</a>
+</div>
+
+</body>
+</html>
